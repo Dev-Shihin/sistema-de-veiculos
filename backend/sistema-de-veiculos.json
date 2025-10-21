@@ -1,0 +1,839 @@
+{
+  "info": {
+    "name": "Car Dealership API",
+    "_postman_id": "e8f3b7a2-9f1b-4b7d-8e9c-2b4f7e1c0a5e",
+    "description": "Coleção de chamadas para a API de concessionária de carros, organizada por tipo de recurso.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"password\": \"senha123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"password\": \"senha123\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/register",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "users", "register"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Usuário registrado com sucesso\", \"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"joao.silva@email.com\", \"password\": \"senha123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\": \"joao.silva@email.com\", \"password\": \"senha123\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/login",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "users", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Login bem-sucedido\", \"token\": \"<JWT_TOKEN>\"}"
+            }
+          ]
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {},
+            "url": {
+              "raw": "{{baseUrl}}/api/users/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "logout"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {},
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/logout",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "users", "logout"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Logout bem-sucedido\"}"
+            }
+          ]
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/profile",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "users", "profile"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"João Silva Atualizado\", \"email\": \"joao.atualizado@email.com\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "profile"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"username\": \"João Silva Atualizado\", \"email\": \"joao.atualizado@email.com\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/profile",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "users", "profile"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Perfil atualizado com sucesso\", \"user\": {\"id\": 1, \"username\": \"João Silva Atualizado\", \"email\": \"joao.atualizado@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vehicle",
+      "item": [
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/vehicles",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "vehicles"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Veículo criado com sucesso\", \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": false, \"created_at\": \"2025-10-18T09:20:00\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Search Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles?marca=Nissan&modelo=Kicks&ano=2022&preco_min=80000&preco_max=120000&is_reserved=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles"],
+              "query": [
+                {
+                  "key": "marca",
+                  "value": "Nissan"
+                },
+                {
+                  "key": "modelo",
+                  "value": "Kicks"
+                },
+                {
+                  "key": "ano",
+                  "value": "2022"
+                },
+                {
+                  "key": "preco_min",
+                  "value": "80000"
+                },
+                {
+                  "key": "preco_max",
+                  "value": "120000"
+                },
+                {
+                  "key": "is_reserved",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/vehicles?marca=Nissan&modelo=Kicks&ano=2022&preco_min=80000&preco_max=120000&is_reserved=false",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "vehicles"],
+                  "query": [
+                    {
+                      "key": "marca",
+                      "value": "Nissan"
+                    },
+                    {
+                      "key": "modelo",
+                      "value": "Kicks"
+                    },
+                    {
+                      "key": "ano",
+                      "value": "2022"
+                    },
+                    {
+                      "key": "preco_min",
+                      "value": "80000"
+                    },
+                    {
+                      "key": "preco_max",
+                      "value": "120000"
+                    },
+                    {
+                      "key": "is_reserved",
+                      "value": "false"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"vehicles\": [{\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": false, \"created_at\": \"2025-10-18T09:20:00\"}]}"
+            }
+          ]
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"preco\": 90000.00}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"preco\": 90000.00}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/vehicles/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "vehicles", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Veículo atualizado com sucesso\", \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 90000.00, \"is_reserved\": false, \"created_at\": \"2025-10-18T09:20:00\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Vehicle",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {},
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles", "1"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {},
+                "url": {
+                  "raw": "{{baseUrl}}/api/vehicles/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "vehicles", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Veículo deletado com sucesso\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inspection",
+      "item": [
+        {
+          "name": "Get Available Inspection Slots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inspections/slots",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inspections", "slots"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/inspections/slots",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "inspections", "slots"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"slots\": [\"2025-10-20T10:00:00\", \"2025-10-20T11:00:00\"]}"
+            }
+          ]
+        },
+        {
+          "name": "Schedule Inspection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inspections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inspections"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/inspections",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "inspections"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Vistoria agendada com sucesso\", \"inspection\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\", \"status\": \"pending\", \"report\": null, \"created_at\": \"2025-10-18T09:20:00\", \"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}, \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": false, \"created_at\": \"2025-10-18T09:20:00\"}}}"
+            }
+          ]
+        },
+        {
+          "name": "Complete Inspection",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"report\": \"Veículo Nissan Kicks 2022 em excelentes condições. Teste drive realizado, sem problemas mecânicos.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inspections/1/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inspections", "1", "complete"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"report\": \"Veículo Nissan Kicks 2022 em excelentes condições. Teste drive realizado, sem problemas mecânicos.\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/inspections/1/complete",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "inspections", "1", "complete"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Vistoria concluída com sucesso\", \"inspection\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\", \"status\": \"completed\", \"report\": \"Veículo Nissan Kicks 2022 em excelentes condições. Teste drive realizado, sem problemas mecânicos.\", \"created_at\": \"2025-10-18T09:20:00\", \"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}, \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": false, \"created_at\": \"2025-10-18T09:20:00\"}}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservation",
+      "item": [
+        {
+          "name": "Create Reservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"vehicle_id\": 1, \"amount\": 500.00, \"inspection_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservations"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"vehicle_id\": 1, \"amount\": 500.00, \"inspection_id\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservations",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "reservations"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Reserva criada com sucesso. Veículo reservado com prioridade.\", \"reservation\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_id\": 1, \"amount\": 500.00, \"status\": \"active\", \"created_at\": \"2025-10-18T09:20:00\", \"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}, \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": true, \"created_at\": \"2025-10-18T09:20:00\"}, \"inspection\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\", \"status\": \"pending\", \"report\": null, \"created_at\": \"2025-10-18T09:20:00\"}}}"
+            }
+          ]
+        },
+        {
+          "name": "Confirm Purchase",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {},
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/1/confirm",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservations", "1", "confirm"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {},
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservations/1/confirm",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "reservations", "1", "confirm"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Compra confirmada com sucesso. Sinal abatido do valor final.\", \"reservation\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_id\": 1, \"amount\": 500.00, \"status\": \"completed\", \"created_at\": \"2025-10-18T09:20:00\", \"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}, \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": true, \"created_at\": \"2025-10-18T09:20:00\"}, \"inspection\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\", \"status\": \"completed\", \"report\": \"Veículo Nissan Kicks 2022 em excelentes condições. Teste drive realizado, sem problemas mecânicos.\", \"created_at\": \"2025-10-18T09:20:00\"}}, \"final_price\": 94500.00}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel Reservation",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {},
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/1/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservations", "1", "cancel"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{authToken}}"
+                  }
+                ],
+                "body": {},
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservations/1/cancel",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "reservations", "1", "cancel"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\"message\": \"Reserva cancelada com sucesso. Veículo liberado. Sinal retido conforme política.\", \"reservation\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_id\": 1, \"amount\": 500.00, \"status\": \"cancelled\", \"created_at\": \"2025-10-18T09:20:00\", \"user\": {\"id\": 1, \"username\": \"João Silva\", \"email\": \"joao.silva@email.com\", \"created_at\": \"2025-10-18T09:20:00\"}, \"vehicle\": {\"id\": 1, \"marca\": \"Nissan\", \"modelo\": \"Kicks\", \"ano\": 2022, \"preco\": 95000.00, \"is_reserved\": false, \"created_at\": \"2025-10-18T09:20:00\"}, \"inspection\": {\"id\": 1, \"user_id\": 1, \"vehicle_id\": 1, \"inspection_date\": \"2025-10-20T10:00:00\", \"status\": \"pending\", \"report\": null, \"created_at\": \"2025-10-18T09:20:00\"}}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
